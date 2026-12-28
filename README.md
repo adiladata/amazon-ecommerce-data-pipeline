@@ -51,10 +51,66 @@ Missing values were found in:
 - Promotion IDs
 - Fulfilled By
 - Unnamed:22
+```python
+#find missing values 
+df.isnull().sum()
+```
+```
+index                     0
+Order ID                  0
+Date                      0
+Status                    0
+Fulfilment                0
+Sales Channel             0
+ship-service-level        0
+Style                     0
+SKU                       0
+Category                  0
+Size                      0
+ASIN                      0
+Courier Status         6872
+Qty                       0
+currency               7795
+Amount                 7795
+ship-city                33
+ship-state               33
+ship-postal-code         33
+ship-country             33
+promotion-ids         49153
+B2B                       0
+fulfilled-by          89698
+Unnamed: 22           49050
+dtype: int64
+```
 
-Duplicate records:
-- 8,597 duplicate records were identified based on Order ID.
-
+Missing values were handled based on business context to preserve data usability for analysis.
+After cleaning : missing amount records were identified and handled to improve data quality and ensure reliable analytical results. 
+```
+amount                7795
+order_id                 0
+qty                      0
+fulfilled_by             0
+b2b                      0
+promotion_ids            0
+ship_country             0
+ship_postal_code         0
+ship_state               0
+ship_city                0
+currency                 0
+courier_status           0
+date                     0
+asin                     0
+size                     0
+category                 0
+sku                      0
+style                    0
+ship_service_level       0
+sales_channel            0
+fulfilment               0
+status                   0
+amount_status            0
+dtype: int64
+```
 
 #### 3) Data Transformation
 Data transformation was performed to prepare the cleaned dataset for database loading and analysis.
@@ -152,7 +208,7 @@ Database:
 - PostgreSQL
 
 Table:
-- 
+- amazon_sales
 
 Python loading process
 ```Python
@@ -168,7 +224,7 @@ pgAdmin verification
 
 #### 5) Data Analysis (SQL)
 
-SQL analysis was performed using PostgreSQL to validate the transformed dataset and generate analytical insights. SQL queries were created to calculate key business metrics, analyze sales performance, and prepare structured data for visualization.
+SQL analysis was performed using PostgreSQL to validate the loaded dataset and generate analytical insights. SQL queries were created to calculate key business metrics, analyze sales performance, and prepare structured data for visualization.
 
 The analysis included:
 
@@ -227,9 +283,9 @@ SELECT
 FROM amazon_sales
 WHERE amount IS NULL;
 ```
-- Invalid quantity checks
+- Quantity validation checks
 ```sql
--- Check invalid quantity
+-- Quantity validation checks
 SELECT *
 FROM amazon_sales
 WHERE qty <= 0;
