@@ -68,23 +68,31 @@ FROM amazon_sales
 GROUP BY category
 ORDER BY cancellation_rate DESC;
 
+-- 11. Net Sales by State (Top 20)
+SELECT ship_state, SUM(amount) AS net_sales
+FROM amazon_sales
+WHERE status <> 'Cancelled' AND ship_state <> 'Unknown'
+GROUP BY ship_state
+ORDER BY net_sales DESC NULLS LAST
+LIMIT 20;
+
 -- Data Quality Validation
--- 11. Rows with missing amount
+-- 12. Rows with missing amount
 SELECT COUNT(*) AS missing_amount_count FROM amazon_sales WHERE amount IS NULL;
 
--- 12. Orders with more than one row.
+-- 13. Orders with more than one row.
 SELECT order_id, COUNT(*) AS line_count
 FROM amazon_sales
 GROUP BY order_id
 HAVING COUNT(*) > 1;
 
--- 13. Check invalid qty
+-- 14. Check invalid qty
 SELECT status, COUNT(*) AS total_rows
 FROM amazon_sales
 WHERE qty <= 0
 GROUP BY status;
 
--- 14. View for monthly sales trend (for dashboard)
+-- 15. View for monthly sales trend (for dashboard)
 CREATE OR REPLACE VIEW monthly_sales AS
 SELECT DATE_TRUNC('month', date::date)::date AS sales_month, SUM(amount) AS total_sales
 FROM amazon_sales
