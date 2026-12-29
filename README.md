@@ -20,15 +20,17 @@ The project aims to:
 - Enable sales and operational reporting
 - Identify data quality issues
 
-## Tech Stack + Architecture Diagram
-```mermaid
-flowchart TD
-    A[CSV file] --> B[Extract<br>extract.py]
-    B --> C[Transform<br>transform.py]
-    C --> D[Load<br>load.py]
-    D --> E[(PostgreSQL)]
-    E --> F[Power BI dashboard]
-```
+## Tech Stack
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-D71F00?style=for-the-badge&logo=sqlalchemy&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white)
+![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
+
+## Architecture Diagram
+<img width="936" height="361" alt="amazon_sales_etl_pipeline drawio" src="https://github.com/user-attachments/assets/23068255-52a6-4a3a-932b-17594367f6e6" />
+
 
 
 
