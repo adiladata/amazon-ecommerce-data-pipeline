@@ -1,4 +1,4 @@
--- Note: 'Cancelled' cannot be included in total sales.
+-- Note: Net sales exclude cancelled orders.
 -- 1 order can have a few rows, to calculate orders COUNT(DISTINCT) is used. 
 
 -- 1. Total rows and Total Orders 
