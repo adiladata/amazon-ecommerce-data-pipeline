@@ -1,5 +1,3 @@
-<img width="1282" height="720" alt="amazon_dashboard" src="https://github.com/user-attachments/assets/4598013e-d472-49d7-85b8-155c3cbc3145" />
-<img width="1282" height="720" alt="amazon_dashboard" src="https://github.com/user-attachments/assets/cd4e044f-ff11-4aa8-8743-808d9ed5555e" />
 # Amazon E-Commerce Sales ETL Pipeline & Analytics
 
 A Python ETL pipeline that cleans 128,975 rows of Amazon India sales data and loads them into PostgreSQL with a single command, followed by SQL analysis and a Power BI dashboard.
