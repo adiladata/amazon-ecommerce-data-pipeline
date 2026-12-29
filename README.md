@@ -21,6 +21,14 @@ The project aims to:
 - Identify data quality issues
 
 ## Tech Stack + Architecture Diagram
+```mermaid
+flowchart TD
+    A[CSV file] --> B[Extract<br>extract.py]
+    B --> C[Transform<br>transform.py]
+    C --> D[Load<br>load.py]
+    D --> E[(PostgreSQL)]
+    E --> F[Power BI dashboard]
+```
 
 
 
