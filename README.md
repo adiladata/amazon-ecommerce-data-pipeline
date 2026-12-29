@@ -33,6 +33,7 @@ A Python ETL pipeline that cleans 128,975 rows of Amazon India sales data and lo
 - Standardised column names and removed unused columns (`index`, `Unnamed: 22`)
 - Converted `date` to a date type and postal codes to text
 - Trimmed and title-cased city and state names
+- Standardised inconsistent state names
 - Filled missing text values (for example `Unknown`, `No Promotion`)
 - Left missing amounts empty and flagged them in a new `amount_status` column
 
@@ -81,7 +82,6 @@ A Power BI dashboard shows sales, order and cancellation metrics.
    ```
 
 ## Future Improvements
-- Clean up inconsistent state names
 - Split the data into separate tables (orders, items, locations)
 - Load only new data instead of reloading everything
 - Schedule the pipeline to run automatically
