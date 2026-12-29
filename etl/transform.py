@@ -15,6 +15,23 @@ def transform(raw: pd.DataFrame) -> pd.DataFrame:
     for col in ["ship_state", "ship_city"]:
         df[col] = df[col].str.strip().str.title()
 
+    # fix inconsistent state names
+    df["ship_state"] = df["ship_state"].replace(
+        {
+            "Apo": "Unknown",
+            "Ar": "Arunachal Pradesh",
+            "New Delhi": "Delhi",
+            "Nl": "Nagaland",
+            "Orissa": "Odisha",
+            "Pb": "Punjab",
+            "Pondicherry": "Puducherry",
+            "Punjab/Mohali/Zirakpur": "Punjab",
+            "Rajshthan": "Rajasthan",
+            "Rajsthan": "Rajasthan",
+            "Rj": "Rajasthan",
+        }
+    )
+
     df = df.fillna(
         {
             "promotion_ids": "No Promotion",
